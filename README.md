@@ -16,13 +16,13 @@ A Hermes gateway plugin and an unpacked Chrome extension show activity beside Di
 Use Chrome 116+ and a Hermes gateway profile with Discord and the API Server adapter in the **same process**. The API Server needs its own strong `API_SERVER_KEY`; never enter that key or a Discord bot token into Chrome.
 
 1. Clone this repository. In `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select `extension/app` in the checkout. Copy the extension ID shown on its card.
-2. Install the plugin into the intended Hermes profile. It lives at the repository root:
+2. Install the `plugin/` subdirectory into the intended Hermes profile. The extension, tests and setup instructions stay in the checkout:
 
    ```sh
-   hermes plugins install LuisMunozVillarreal/hermes-agents-activity-for-discord --enable
+   hermes plugins install LuisMunozVillarreal/hermes-agents-activity-for-discord/plugin --enable
    ```
 
-   This installs the default branch. Until the implementation lands there, use the draft PR's fork and `--ref` with its full head SHA; load `extension/app` from that same revision.
+   This command is for the default branch after merge. To test [PR #1](https://github.com/LuisMunozVillarreal/hermes-agents-activity-for-discord/pull/1) before then, use the pinned fork command in its description. Load `extension/app` from the same commit.
 3. Generate a separate random read token and set it as `DISCORD_ACTIVITY_TOKEN` in the gateway profile's secret environment. Add `chrome-extension://EXTENSION_ID` to the API Server's `API_SERVER_CORS_ORIGINS` (comma-separated). In the profile's `config.yaml`, also add it to the plugin's allowlist, preserving existing settings:
 
    ```yaml

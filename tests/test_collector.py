@@ -8,7 +8,7 @@ import tempfile
 import unittest
 import threading
 
-from activity.collector import Collector
+from plugin.activity.collector import Collector
 
 
 class CollectorTests(unittest.TestCase):
@@ -135,7 +135,7 @@ class CollectorTests(unittest.TestCase):
 
 class SamplingTests(unittest.TestCase):
     def test_slow_source_does_not_block_reader_or_claim_zero(self):
-        from activity.collector import ActivitySampler
+        from plugin.activity.collector import ActivitySampler
         entered = threading.Event()
         release = threading.Event()
 
@@ -167,9 +167,7 @@ class NativePluginTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             home = Path(scratch) / '.hermes'
             plugin = home / 'plugins' / 'hermes-agents-activity-for-discord'
-            (plugin / 'activity').mkdir(parents=True)
-            for f in ('plugin.yaml', '__init__.py', 'activity/__init__.py', 'activity/collector.py', 'activity/transport.py'):
-                shutil.copy(root / f, plugin / f)
+            shutil.copytree(root / 'plugin', plugin, ignore=shutil.ignore_patterns('__pycache__'))
             (home / 'config.yaml').write_text(
                 'plugins:\n  entries:\n    hermes-agents-activity-for-discord:\n      settings:\n'
                 '        allowed_origins: ["chrome-extension://' + 'a' * 32 + '"]\n')

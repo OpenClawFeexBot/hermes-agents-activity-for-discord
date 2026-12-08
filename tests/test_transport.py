@@ -6,7 +6,7 @@ from unittest.mock import patch
 from aiohttp import WSCloseCode, WSMsgType, WSServerHandshakeError, web
 from aiohttp.test_utils import TestClient, TestServer
 
-from activity import transport
+from plugin.activity import transport
 
 
 PATH = '/plugins/hermes-agents-activity-for-discord/v1/ws'
